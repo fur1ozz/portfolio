@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { HomeIcon, FolderIcon, BriefcaseIcon, MoonIcon, SunIcon, StarIcon } from "lucide-react";
+import { HomeIcon, BriefcaseIcon, MoonIcon, SunIcon, StarIcon } from "lucide-react";
 import { useDarkMode } from "../utils/HeaderUtils";
 
 const NavItem = ({ to, icon: Icon, label, currentPath, onClick }) => {
@@ -60,7 +60,6 @@ const Header = () => {
             <nav className="bg-[#1e1e1e]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-1.5 flex items-center gap-1 shadow-2xl">
                 <NavItem to="/about" icon={HomeIcon} label="Home" currentPath={location.pathname} />
                 <NavItem to="#features-section" icon={StarIcon} label="DeskTime Features" currentPath={location.pathname} onClick={scrollToFeatures} />
-                <NavItem to="/projects" icon={FolderIcon} label="Personal Projects" currentPath={location.pathname} />
                 <NavItem to="/experience" icon={BriefcaseIcon} label="Experience" currentPath={location.pathname} />
                 
                 <div className="w-[1px] h-8 bg-white/10 mx-1"></div>
