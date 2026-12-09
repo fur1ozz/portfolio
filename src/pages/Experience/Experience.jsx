@@ -19,10 +19,10 @@ const experiences = [
         ],
         tech: ['React', 'TypeScript', 'SCSS', 'PHP', 'Laravel', 'Inertia.js', 'MySQL'],
         milestones: [
-            { title: "Coupon Flow rework shipped", date: "Nov 2025" },
-            { title: "IP location detection shipped", date: "Mar 2026" },
-            { title: "DeskTime Chrome extension built", note: "WXT · for internal use", date: "Aug 2026" },
-            { title: "Updated reports", date: "Shipping soon", ongoing: true },
+            { title: "Coupon Flow rework shipped", date: "Nov 2025", shipped: true },
+            { title: "IP location detection shipped", date: "Mar 2026", shipped: true },
+            { title: "DeskTime Chrome extension built", note: "WXT · for internal use", date: "Aug 2026", shipped: true },
+            { title: "Updated reports shipped", date: "Oct 2026", shipped: true },
             { title: "Application facelift", date: "In progress", ongoing: true },
             { title: "New pricing plan", date: "In progress", ongoing: true },
         ],
@@ -175,6 +175,45 @@ const ExperienceCard = ({ title, company, start, end, summary, highlights, tech,
     );
 };
 
+const CombinedExperience = () => {
+    const earliestStart = experiences.map((e) => e.start).sort()[0];
+    const milestones = experiences.flatMap((e) => e.milestones);
+    const companies = [...new Set(experiences.map((e) => e.company))];
+    const allTech = [...new Set(experiences.flatMap((e) => e.tech))];
+
+    const stats = [
+        { value: formatDuration(earliestStart, null), label: `at ${companies.join(', ')}` },
+        { value: experiences.length, label: 'Roles held' },
+        { value: milestones.filter((m) => m.shipped).length, label: 'Features shipped' },
+        { value: milestones.filter((m) => m.ongoing).length, label: 'In progress' },
+    ];
+
+    return (
+        <FadeIn delay={0.2} direction="up" className="mb-20">
+            <div className="bg-theme-card p-6 md:p-8 rounded-[24px] border border-gray-100 dark:border-white/5 shadow-xl shadow-black/5">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent mb-6">Combined Experience</p>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                    {stats.map((stat) => (
+                        <div key={stat.label}>
+                            <h3 className="text-3xl md:text-4xl font-bold tracking-tighter text-theme-text mb-1">{stat.value}</h3>
+                            <p className="text-xs text-theme-muted uppercase tracking-widest font-semibold">{stat.label}</p>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-200 dark:border-white/10">
+                    {allTech.map((t) => (
+                        <span key={t} className="inline-flex items-center px-2 py-1 bg-black/[0.03] dark:bg-white/[0.04] border border-gray-200 dark:border-white/10 rounded-lg text-[11px] font-bold uppercase tracking-wider text-theme-muted hover:text-theme-text hover:border-accent/40 transition-colors">
+                            {t}
+                        </span>
+                    ))}
+                </div>
+            </div>
+        </FadeIn>
+    );
+};
+
 const PromotionMarker = ({ label, date }) => (
     <FadeIn delay={0.1} direction="none" className="relative h-10 mb-16">
         <div className="absolute left-0 md:left-1/2 -translate-x-4 md:-translate-x-1/2 top-0 z-10 inline-flex items-center gap-2 pr-4 rounded-full bg-theme-card border border-gray-200 dark:border-white/10 shadow-lg shadow-black/5 whitespace-nowrap">
@@ -201,7 +240,7 @@ const Experience = () => {
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24">
 
-                <FadeIn delay={0.1} direction="up" className="text-center mb-24">
+                <FadeIn delay={0.1} direction="up" className="text-center mb-16">
                     <h1 className="text-5xl md:text-7xl font-extrabold uppercase tracking-tight mb-6">
                         Work <span className="text-theme-muted opacity-40">Experience</span>
                     </h1>
@@ -209,6 +248,8 @@ const Experience = () => {
                         My professional journey building robust, user-centric software solutions at scale.
                     </p>
                 </FadeIn>
+
+                <CombinedExperience />
 
                 <div ref={timelineRef} className="relative mt-20">
                     {/* Timeline line, fills with accent as you scroll */}
